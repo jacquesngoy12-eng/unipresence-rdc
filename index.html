@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIPRESENCE RDC</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f6ff;
+      color: #172554;
+    }
+    header {
+      background: #007fff;
+      color: white;
+      padding: 25px 15px;
+      text-align: center;
+      border-bottom: 6px solid #f7d116;
+    }
+    header h1 { margin: 0; font-size: 27px; }
+    header p { margin-bottom: 0; }
+    main {
+      max-width: 520px;
+      margin: 25px auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px #00000012;
+    }
+    h2 { color: #007fff; }
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: bold;
+    }
+    input, select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #e53935;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .note {
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🇨🇩 UNIPRESENCE RDC</h1>
+    <p>La présence universitaire, partout en RDC</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Inscription étudiant</h2>
+      <p>Remplissez ce formulaire pour préparer votre inscription.</p>
+
+      <form id="formulaire">
+        <label for="nom">Nom complet</label>
+        <input id="nom" name="nom" required placeholder="Votre nom complet">
+
+        <label for="telephone">Téléphone</label>
+        <input id="telephone" name="telephone" type="tel" required placeholder="+243...">
+
+        <label for="email">Adresse e-mail</label>
+        <input id="email" name="email" type="email" required placeholder="vous@exemple.com">
+
+        <label for="etablissement">Université ou institut supérieur</label>
+        <input id="etablissement" name="etablissement" required placeholder="Nom de l'établissement">
+
+        <label for="faculte">Faculté ou département</label>
+        <input id="faculte" name="faculte" required placeholder="Votre faculté">
+
+        <label for="promotion">Promotion / année d'étude</label>
+        <select id="promotion" name="promotion" required>
+          <option value="">Choisir une année</option>
+          <option>Préparatoire</option>
+          <option>Première année</option>
+          <option>Deuxième année</option>
+          <option>Troisième année</option>
+          <option>Quatrième année</option>
+          <option>Master</option>
+          <option>Doctorat</option>
+        </select>
+
+        <button type="submit">Préparer mon inscription</button>
+      </form>
+
+      <p id="message" class="note" aria-live="polite"></p>
+      <p class="note">Prototype de démonstration : aucune donnée n'est envoyée ni enregistrée.</p>
+    </section>
+  </main>
+
+  <footer>UNIPRESENCE RDC · Projet de présence universitaire</footer>
+
+  <script>
+    document.getElementById("formulaire").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("message").textContent =
+        "Le formulaire fonctionne en démonstration, mais votre inscription n'est pas encore enregistrée.";
+    });
+  </script>
+</body>
+</html>
